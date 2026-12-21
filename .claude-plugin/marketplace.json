@@ -1,0 +1,15 @@
+{
+  "name": "ripemd-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use ripemd-rattle, RIPEMD-160 (the crate ripemd 0.2.0) with proofs, for Rattle. For formats and protocols that need it.",
+  "plugins": [
+    {
+      "name": "ripemd-rattle",
+      "source": "./",
+      "description": "Use ripemd-rattle, RIPEMD-160 (the crate ripemd 0.2.0) with proofs, for Rattle. For formats and protocols that need it."
+    }
+  ]
+}

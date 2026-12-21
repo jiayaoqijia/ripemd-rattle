@@ -1,0 +1,53 @@
+// Copyright 2026 The ripemd-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! Computes checksums as `openssl rmd160` prints them, and proves of what.
+
+#![targets("x86_64-linux")]
+
+use ripemd::{Digest, Ripemd160};
+
+ghost { from Rattle.ripemd.specs use ripemd160 };
+
+/// The checksum of a file that arrives in two pieces.
+#[total]
+pub fn checksum(first: &[u8], second: &[u8]) -> [u8; 20]
+    ensures { result ≡ ripemd160 (first.now ++ second.now) }
+{
+    let mut hasher = Ripemd160::new();
+    hasher.update(first);
+    hasher.update(second);
+    hasher.finalize()
+}
+
+/// The digests of two messages that start alike. The start is hashed once.
+#[total]
+pub fn with_start(start: &[u8], first: &[u8], second: &[u8]) -> ([u8; 20], [u8; 20])
+    ensures one { result.0 ≡ ripemd160 (start.now ++ first.now) }
+    ensures two { result.1 ≡ ripemd160 (start.now ++ second.now) }
+{
+    let mut hasher = Ripemd160::new_with_prefix(start);
+    let other = hasher.clone();
+    hasher.update(first);
+    (hasher.finalize(), other.chain_update(second).finalize())
+}
+
+/// Prints a digest in hexadecimal.
+#[unconfined]
+fn show(what: &str, digest: &[u8; 20]) {
+    print!("{}: ", what);
+    for byte in digest {
+        print!("{:02x}", byte);
+    }
+    println!();
+}
+
+#[unconfined]
+fn main() {
+    show("abc", &Ripemd160::digest("abc"));
+    show("message digest, in two pieces", &checksum(b"message ", b"digest"));
+    let (one, two) = with_start(b"message ", b"digest", b"queue");
+    show("message digest", &one);
+    show("message queue", &two);
+    assert!(one == checksum(b"mess", b"age digest") && one != two);
+}
