@@ -465,7 +465,9 @@ source.
 
 **The code comes from
 [evm-rattle](https://github.com/jiayaoqijia/evm-rattle/tree/bce29775f6f12dc9f1b207d9915d56b1e7da2fa7)**, an Ethereum
-virtual machine in Rattle by the same author, at commit `bce2977`. | Files | Compared with evm-rattle |
+virtual machine in Rattle by the same author, at commit `bce2977`.
+
+| Files | Compared with evm-rattle |
 |:--|:--|
 | `ripemd/src/compression.rt`, `tests.rt`, `ripemd/lemmas`, `ripemd/proofs/Checks.antt`, `Compression.antt`, `Lists.antt`, `Message.antt`, `Words.antt` | Unchanged, but for copyright lines and the names of modules |
 | `ripemd/src/message.rt` | The function `digest` can now be used by the hasher |
